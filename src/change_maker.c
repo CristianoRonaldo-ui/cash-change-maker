@@ -1,6 +1,11 @@
 /* change_maker.c */
 #include <stdio.h>
 
+/* Rounds an amount in cents to the nearest 5 cents (Canada has no penny). */
+int round_to_nickel(int cents) {
+    return (cents + 2) / 5 * 5;
+}
+
 int main(void) {
     char line[100];
     double dollars;
@@ -23,6 +28,7 @@ int main(void) {
 
     printf("Amount: $%.2f\n", dollars);
     int cents = (int)(dollars * 100 + 0.5);
-    printf("Cents: %d\n", cents);
+    int rounded = round_to_nickel(cents);
+    printf("Rounded: $%d.%02d\n", rounded / 100, rounded % 100);
     return 0;
 }
