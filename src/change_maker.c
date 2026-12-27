@@ -16,6 +16,13 @@ int main(void) {
         return 1;
     }
 
+    if (dollars < 0) {
+        puts("Invalid input: amount cannot be negative.");
+        return 1;
+    }
+
     printf("Amount: $%.2f\n", dollars);
+    int cents = (int)(dollars * 100 + 0.5);
+    printf("Cents: %d\n", cents);
     return 0;
 }
