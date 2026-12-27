@@ -1,6 +1,7 @@
 /* change_maker.c */
 #include <stdio.h>
 
+#define MAX_DOLLARS 1000000
 /* Rounds an amount in cents to the nearest 5 cents (Canada has no penny). */
 int round_to_nickel(int cents) {
     return (cents + 2) / 5 * 5;
@@ -32,6 +33,11 @@ int main(void) {
 
     if (dollars < 0) {
         puts("Invalid input: amount cannot be negative.");
+        return 1;
+    }
+
+    if (dollars > MAX_DOLLARS) {
+        puts("Invalid input: amount is too large.");
         return 1;
     }
 
