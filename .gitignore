@@ -1,0 +1,7 @@
+# Compiled program
+/change_maker
+a.out
+*.o
+
+# macOS
+.DS_Store
